@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <title>Product Detail | Resilda's Boutique</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/product-detail.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <div class="logo">
+      <a href="index.html"><span class="logo-text">Resilda's</span><span class="logo-sub">BOUTIQUE</span></a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="index.html#bestsellers">Best Sellers</a></li>
+      <li><a href="index.html#testimonials">Reviews</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button class="icon-btn" id="searchToggle"><i class="fas fa-search"></i></button>
+      <a href="wishlist.html" class="icon-btn"><i class="fas fa-heart"></i></a>
+      <button class="icon-btn cart-btn" id="cartToggle">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="login.html" class="icon-btn"><i class="fas fa-user"></i></a>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar">
+    <div class="search-inner">
+      <input type="text" id="searchInput" placeholder="Search products..."/>
+      <button id="searchBtn"><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="products.html">Shop All</a>
+    <a href="login.html">Login</a>
+    <a href="wishlist.html">Wishlist</a>
+  </div>
+</nav>
+
+<!-- Breadcrumb -->
+<div class="pd-breadcrumb">
+  <div class="container">
+    <a href="index.html">Home</a>
+    <i class="fas fa-chevron-right"></i>
+    <a href="products.html">Shop</a>
+    <i class="fas fa-chevron-right"></i>
+    <a href="products.html?category=kurthi-set">Kurthi Set</a>
+    <i class="fas fa-chevron-right"></i>
+    <span id="pdBreadcrumbName">Floral Printed Kurthi</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PRODUCT DETAIL MAIN
+═══════════════════════════════════════ -->
+<section class="pd-section">
+  <div class="container">
+    <div class="pd-grid">
+
+      <!-- ── LEFT: Image Gallery ─────────── -->
+      <div class="pd-gallery">
+
+        <!-- Thumbnail Strip -->
+        <div class="pd-thumbnails" id="pdThumbnails">
+          <!-- injected by JS -->
+        </div>
+
+        <!-- Main Image + Arrows -->
+        <div class="pd-main-img-wrap">
+          <button class="img-arrow img-prev" id="imgPrev"><i class="fas fa-chevron-left"></i></button>
+          <div class="pd-main-img" id="pdMainImg">
+            <!-- injected by JS -->
+          </div>
+          <button class="img-arrow img-next" id="imgNext"><i class="fas fa-chevron-right"></i></button>
+          <div class="pd-img-dots" id="pdImgDots"></div>
+        </div>
+
+      </div>
+
+      <!-- ── RIGHT: Product Info ─────────── -->
+      <div class="pd-info">
+
+        <!-- Category + Title -->
+        <p class="pd-category" id="pdCategory">Kurthi Set</p>
+        <h1 class="pd-title" id="pdTitle">Floral Printed Anarkali Kurthi Set</h1>
+
+        <!-- Rating -->
+        <div class="pd-rating">
+          <span class="in-stock"><i class="fas fa-check-circle"></i> In Stock</span>
+        </div>
+
+        <!-- Price -->
+        <div class="pd-price-box">
+          <span class="pd-price" id="pdPrice">₹1,299</span>
+          <span class="pd-mrp" id="pdMrp">₹1,800</span>
+          <span class="pd-discount" id="pdDiscount">27% off</span>
+          <span class="pd-savings">You save ₹501!</span>
+        </div>
+
+        <!-- Size Selector -->
+        <div class="pd-option-group">
+          <div class="option-label">
+            <span>Select Size</span>
+            <button class="size-guide-btn"><i class="fas fa-ruler"></i> Size Guide</button>
+          </div>
+          <div class="size-options" id="sizeOptions">
+            <button class="size-btn" data-size="XS">XS</button>
+            <button class="size-btn" data-size="S">S</button>
+            <button class="size-btn active" data-size="M">M</button>
+            <button class="size-btn" data-size="L">L</button>
+            <button class="size-btn" data-size="XL">XL</button>
+            <button class="size-btn" data-size="2XL">2XL</button>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div class="pd-option-group">
+          <div class="option-label"><span>Quantity</span></div>
+          <div class="qty-selector">
+            <button class="qty-btn" id="qtyMinus"><i class="fas fa-minus"></i></button>
+            <span class="qty-val" id="qtyVal">1</span>
+            <button class="qty-btn" id="qtyPlus"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="pd-cta">
+          <button class="btn-primary pd-add-cart" id="pdAddCart">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+          <button class="btn-buy-now" id="pdBuyNow">
+            <i class="fas fa-bolt"></i> Buy Now
+          </button>
+        </div>
+        <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp-btn pd-whatsapp" target="_blank">
+          <i class="fab fa-whatsapp"></i> Ask on WhatsApp
+        </a>
+
+        <!-- Wishlist -->
+        <button class="pd-wishlist-btn" id="pdWishlist">
+          <i class="far fa-heart"></i> Add to Wishlist
+        </button>
+
+        <!-- Delivery Info -->
+        <div class="pd-delivery">
+          <div class="delivery-item">
+            <i class="fas fa-truck"></i>
+            <div><strong>Free Delivery</strong><p>On orders above ₹999</p></div>
+          </div>
+          <div class="delivery-item">
+            <i class="fas fa-undo"></i>
+            <div><strong>Damage Protection</strong><p>Exchange only for damaged products</p></div>
+          </div>
+          <div class="delivery-item">
+            <i class="fas fa-shield-alt"></i>
+            <div><strong>Secure Payment</strong><p>100% safe & encrypted</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         PRODUCT DETAILS TABS
+    ═══════════════════════════════════ -->
+    <div class="pd-tabs-section">
+      <div class="pd-tabs">
+        <button class="pd-tab active" data-tab="details">Product Details</button>
+        <button class="pd-tab" data-tab="shipping">Shipping & Returns</button>
+      </div>
+
+      <!-- Details Tab -->
+      <div class="pd-tab-content active" id="tab-details">
+
+        <!-- Top Highlights -->
+        <div class="pd-highlights">
+          <h3>Top Highlights</h3>
+          <div class="highlights-grid">
+            <div class="highlight-item">
+              <i class="fas fa-check"></i>
+              <div>
+                <strong>Material</strong>
+                <span>Breathable Silk Blend</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-check"></i>
+              <div>
+                <strong>Length</strong>
+                <span>Knee Length</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-check"></i>
+              <div>
+                <strong>Sleeve Type</strong>
+                <span>3/4 Sleeve</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-check"></i>
+              <div>
+                <strong>Neck Style</strong>
+                <span>V Neck</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-check"></i>
+              <div>
+                <strong>Style</strong>
+                <span>Anarkali</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-check"></i>
+              <div>
+                <strong>Origin</strong>
+                <span>India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specifications Table -->
+        <div class="pd-specs">
+          <h3>Material Composition</h3>
+          <table class="specs-table">
+            <tr><td>Material</td><td>Silk Blend</td></tr>
+            <tr><td>Inner Fabric</td><td>Crepe</td></tr>
+            <tr><td>Print & Pattern</td><td>Embroidered, Sequence</td></tr>
+            <tr><td>Dupatta</td><td>Lace with Embroidery</td></tr>
+            <tr><td>Kurta Style</td><td>Anarkali Kurti Set</td></tr>
+            <tr><td>Neckline</td><td>V-Neck</td></tr>
+            <tr><td>Sleeve</td><td>3/4 Sleeve</td></tr>
+            <tr><td>Length</td><td>Knee Length</td></tr>
+            <tr><td>Bottom Type</td><td>Pant</td></tr>
+            <tr><td>Fit Type</td><td>Tailored, Relaxed</td></tr>
+            <tr><td>Department</td><td>Women</td></tr>
+            <tr><td>Country of Origin</td><td>India</td></tr>
+          </table>
+        </div>
+      </div>
+
+
+      <!-- Shipping Tab -->
+      <div class="pd-tab-content" id="tab-shipping">
+        <div class="shipping-info">
+          <div class="shipping-item">
+            <i class="fas fa-truck"></i>
+            <div>
+              <h4>Free Shipping</h4>
+              <p>Free delivery on all orders above ₹999 across India. Standard delivery in 5-7 business days.</p>
+            </div>
+          </div>
+          <div class="shipping-item">
+            <i class="fas fa-undo"></i>
+            <div>
+              <h4>Easy Returns</h4>
+              <p>7-day hassle-free returns. Item must be unused, unwashed and in original packaging with tags.</p>
+            </div>
+          </div>
+          <div class="shipping-item">
+            <i class="fas fa-exchange-alt"></i>
+            <div>
+              <h4>Exchange Policy</h4>
+              <p>Size exchanges available within 7 days of delivery. Contact us on WhatsApp for quick exchange.</p>
+            </div>
+          </div>
+          <div class="shipping-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h4>Track Your Order</h4>
+              <p>You'll receive a tracking link via SMS and email once your order is shipped.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>My Cart <span id="cartItemCount">(0 items)</span></h3>
+    <button id="cartClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total:</span><span id="cartTotal">₹0</span></div>
+    <a href="checkout.html" class="btn-primary full-width">Proceed to Checkout</a>
+  </div>
+</div>
+
+<!-- Size Guide Modal -->
+<div class="modal-overlay" id="sizeModalOverlay"></div>
+<div class="size-guide-modal" id="sizeGuideModal">
+  <button class="modal-close" id="sizeModalClose"><i class="fas fa-times"></i></button>
+  <h3>Size Guide</h3>
+  <table class="size-table">
+    <thead><tr><th>Size</th><th>Chest (in)</th><th>Waist (in)</th><th>Hip (in)</th><th>Length (in)</th></tr></thead>
+    <tbody>
+      <tr><td>XS</td><td>34</td><td>28</td><td>36</td><td>44</td></tr>
+      <tr><td>S</td><td>36</td><td>30</td><td>38</td><td>45</td></tr>
+      <tr><td>M</td><td>38</td><td>32</td><td>40</td><td>46</td></tr>
+      <tr><td>L</td><td>40</td><td>34</td><td>42</td><td>47</td></tr>
+      <tr><td>XL</td><td>42</td><td>36</td><td>44</td><td>48</td></tr>
+      <tr><td>2XL</td><td>44</td><td>38</td><td>46</td><td>49</td></tr>
+    </tbody>
+  </table>
+  <p class="size-note">* All measurements are in inches. Model (5'8") wears size S.</p>
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+
+
+<script type="module" src="js/firebase.js"></script>
+<script src="js/wishlist.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/product-detail.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

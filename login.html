@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <title>Login / Register | Resilda's Boutique</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <div class="logo">
+      <a href="index.html"><span class="logo-text">Resilda's</span><span class="logo-sub">BOUTIQUE</span></a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="index.html#bestsellers">Best Sellers</a></li>
+      <li><a href="index.html#testimonials">Reviews</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button class="icon-btn" id="searchToggle"><i class="fas fa-search"></i></button>
+      <a href="wishlist.html" class="icon-btn"><i class="fas fa-heart"></i></a>
+      <button class="icon-btn cart-btn" id="cartToggle">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="login.html" class="icon-btn"><i class="fas fa-user"></i></a>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar">
+    <div class="search-inner">
+      <input type="text" id="searchInput" placeholder="Search products..."/>
+      <button id="searchBtn"><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="products.html">Shop All</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="wishlist.html">Wishlist</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     AUTH SECTION
+═══════════════════════════════════════ -->
+<section class="auth-section">
+  <div class="auth-card">
+
+    <div class="auth-logo">
+      <span class="logo-text">Resilda's</span>
+      <span class="logo-sub">BOUTIQUE</span>
+    </div>
+
+    <!-- Tabs -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Login</button>
+      <button class="auth-tab" data-tab="register">Register</button>
+    </div>
+
+    <!-- ── LOGIN FORM ─────────────────── -->
+    <form class="auth-form active" id="loginForm">
+      <h2>Welcome Back</h2>
+      <p class="auth-sub">Login to access your wishlist & orders</p>
+
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="loginEmail" placeholder="Email Address" required/>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="loginPassword" placeholder="Password" required/>
+        <button type="button" class="toggle-pass" data-target="loginPassword"><i class="far fa-eye"></i></button>
+      </div>
+
+      <button type="submit" class="btn-primary full-width auth-submit">
+        <span class="btn-text">Login</span>
+        <i class="fas fa-spinner fa-spin" style="display:none"></i>
+      </button>
+
+      <p class="auth-switch">Don't have an account? <a href="#" data-switch="register">Register here</a></p>
+    </form>
+
+    <!-- ── REGISTER FORM ──────────────── -->
+    <form class="auth-form" id="registerForm">
+      <h2>Create Account</h2>
+      <p class="auth-sub">Join Resilda's for exclusive offers</p>
+
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="registerName" placeholder="Full Name" required/>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="registerEmail" placeholder="Email Address" required/>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-phone"></i>
+        <input type="tel" id="registerPhone" placeholder="Phone Number" required/>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="registerPassword" placeholder="Password (min 6 characters)" required minlength="6"/>
+        <button type="button" class="toggle-pass" data-target="registerPassword"><i class="far fa-eye"></i></button>
+      </div>
+
+      <button type="submit" class="btn-primary full-width auth-submit">
+        <span class="btn-text">Create Account</span>
+        <i class="fas fa-spinner fa-spin" style="display:none"></i>
+      </button>
+
+      <p class="auth-switch">Already have an account? <a href="#" data-switch="login">Login here</a></p>
+    </form>
+
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+
+<script type="module" src="js/firebase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+/* ═══════════════════════════════════════════
+   hero-spacing-fix.css — Resilda's Boutique
+═══════════════════════════════════════════ */
+
+html, body { overflow-x: hidden; }
+
+.hero {
+  margin: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.hero + section,
+.hero + div {
+  margin-top: 0 !important;
+}
+
+/* ═══════════════════════════════════════════
+   DESKTOP HERO HEIGHT FIX
+   hero-carousel.css has a rule:
+     body:not(:has(.announcement-bar)) .hero { height: calc(100vh - 72px); }
+   That selector's specificity beats the 769px
+   media-query rule meant for desktop, so the
+   hero was using the MOBILE navbar height (72px)
+   even on desktop. The real desktop navbar is
+   ~93-96px tall, so the hero ended up taller
+   than the remaining viewport — pushing the
+   stats bar below the fold.
+   Fixing it here with !important, scoped to
+   desktop only, restores the correct height.
+═══════════════════════════════════════════ */
+@media (min-width: 769px) {
+  body:not(:has(.announcement-bar)) .hero,
+  section.hero,
+  #home.hero,
+  .hero {
+    height: calc(100vh - 96px) !important;
+    max-height: calc(100vh - 96px) !important;
+  }
+}
+
+/* ── Gap between stats bar and New Arrivals ── */
+#new-arrivals {
+  padding-top: 40px !important;
+}
+
+@media (max-width: 768px) {
+  #new-arrivals {
+    padding-top: 20px !important;  /* tighter on mobile */
+  }
+
+  /* ── Gap between section header and product grid ── */
+  #new-arrivals .section-header {
+    margin-bottom: 20px !important;
+  }
+
+  /* ── Remove countdown timer space if present ── */
+  .na-timer {
+    margin-top: -10px !important;
+    margin-bottom: 20px !important;
+  }
+}
+
+.hero ~ .section:first-of-type {
+  margin-top: 0 !important;
+}
+
+/* ═══════════════════════════════════════════
+   Product Card Fixes — align buttons + discount
+═══════════════════════════════════════════ */
+
+/* ── Make all product cards same height ── */
+.products-grid {
+  align-items: stretch !important;
+}
+
+.product-card {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* ── Product info fills remaining space ── */
+.product-info {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  padding: 14px !important;
+}
+
+/* ── Product name fixed height (2 lines max) ── */
+.product-name {
+  min-height: 2.4em !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  margin-bottom: 8px !important;
+}
+
+/* ── Price row — all on one line ── */
+.product-price {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  margin-bottom: 10px !important;
+  white-space: nowrap !important;
+}
+
+.price {
+  font-size: 16px !important;
+  flex-shrink: 0 !important;
+}
+
+.mrp {
+  font-size: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.discount {
+  font-size: 11px !important;
+  flex-shrink: 0 !important;
+}
+
+/* ── Push Add to Cart to bottom always ── */
+.btn-add-cart {
+  margin-top: auto !important;
+}
+
+/* ── Product photo / name now link to the detail page ── */
+.product-img-wrap,
+.product-name {
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .product-info { padding: 12px !important; }
+  .price { font-size: 14px !important; }
+  .mrp  { font-size: 11px !important; }
+  .discount { font-size: 10px !important; }
+  .product-name { font-size: 13px !important; min-height: 2.2em !important; }
+}

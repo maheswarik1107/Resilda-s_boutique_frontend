@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Shop all products at Resilda's Boutique — Sarees, Kurthi Sets, Co-ord Sets and more."/>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <title>Shop All Products | Resilda's Boutique</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/products.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <div class="logo">
+      <a href="index.html"><span class="logo-text">Resilda's</span><span class="logo-sub">BOUTIQUE</span></a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="active">Shop</a></li>
+      <li><a href="index.html#bestsellers">Best Sellers</a></li>
+      <li><a href="index.html#testimonials">Reviews</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button class="icon-btn" id="searchToggle"><i class="fas fa-search"></i></button>
+      <a href="wishlist.html" class="icon-btn"><i class="fas fa-heart"></i></a>
+      <button class="icon-btn cart-btn" id="cartToggle">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="login.html" class="icon-btn"><i class="fas fa-user"></i></a>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar">
+    <div class="search-inner">
+      <input type="text" id="searchInput" placeholder="Search products..."/>
+      <button id="searchBtn"><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="products.html">Shop All</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="wishlist.html">Wishlist</a>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <span id="breadcrumbCurrent">All Products</span>
+    </nav>
+    <h1 id="pageTitle">All Products</h1>
+    <p id="pageSubtitle">Discover our complete collection of premium ethnic wear</p>
+  </div>
+</div>
+
+<!-- Main Shop Area -->
+<div class="shop-wrapper">
+  <div class="container">
+    <div class="shop-layout">
+
+      <!-- ── SIDEBAR FILTERS ───────────────── -->
+      <!-- ═══════════════════════════════════════════
+     REPLACE your entire <aside class="filters-sidebar"...></aside>
+     WITH THIS in products.html
+═══════════════════════════════════════════ -->
+
+<!-- DESKTOP Sidebar (hidden on mobile) -->
+<aside class="filters-sidebar" id="filtersSidebar">
+  <div class="filter-header">
+    <h3>Filters</h3>
+    <button class="clear-filters" id="clearFilters">Clear All</button>
+  </div>
+  <div class="filter-group">
+    <h4>Category <i class="fas fa-chevron-down"></i></h4>
+    <div class="filter-options">
+      <label class="filter-option"><input type="radio" name="category" value="all" checked/><span>All Categories</span><span class="count">32</span></label>
+      <label class="filter-option"><input type="radio" name="category" value="unstitched-salwar"/><span>Unstitched Salwar Set</span><span class="count">4</span></label>
+      <label class="filter-option"><input type="radio" name="category" value="kurthi-set"/><span>Kurthi Set</span><span class="count">4</span></label>
+      <label class="filter-option"><input type="radio" name="category" value="organza-saree"/><span>Organza Saree</span><span class="count">4</span></label>
+      <label class="filter-option"><input type="radio" name="category" value="tussar-saree"/><span>Tussar Saree</span><span class="count">4</span></label>
+      <label class="filter-option"><input type="radio" name="category" value="soft-silk-saree"/><span>Soft Silk Saree</span><span class="count">4</span></label>
+      <label class="filter-option"><input type="radio" name="category" value="cotton-saree"/><span>Cotton Saree</span><span class="count">4</span></label>
+      <label class="filter-option"><input type="radio" name="category" value="lightweight-saree"/><span>Light Weight Saree</span><span class="count">4</span></label>
+      <label class="filter-option"><input type="radio" name="category" value="coord-sets"/><span>Co-ord Sets</span><span class="count">4</span></label>
+    </div>
+  </div>
+  <div class="filter-group">
+    <h4>Price Range <i class="fas fa-chevron-down"></i></h4>
+    <div class="price-range">
+      <div class="price-inputs">
+        <input type="number" id="minPrice" placeholder="Min ₹" value="0"/>
+        <span>—</span>
+        <input type="number" id="maxPrice" placeholder="Max ₹" value="10000"/>
+      </div>
+      <input type="range" id="priceSlider" min="0" max="10000" value="10000" step="100"/>
+      <div class="price-labels"><span>₹0</span><span id="priceValue">₹10,000</span></div>
+    </div>
+  </div>
+  <div class="filter-group">
+    <h4>Sort By <i class="fas fa-chevron-down"></i></h4>
+    <div class="filter-options">
+      <label class="filter-option"><input type="radio" name="sort" value="default" checked/><span>Default</span></label>
+      <label class="filter-option"><input type="radio" name="sort" value="price-low"/><span>Price: Low to High</span></label>
+      <label class="filter-option"><input type="radio" name="sort" value="price-high"/><span>Price: High to Low</span></label>
+      <label class="filter-option"><input type="radio" name="sort" value="newest"/><span>Newest First</span></label>
+      <label class="filter-option"><input type="radio" name="sort" value="popular"/><span>Most Popular</span></label>
+    </div>
+  </div>
+  <div class="filter-group">
+    <h4>Collection <i class="fas fa-chevron-down"></i></h4>
+    <div class="filter-options">
+      <label class="filter-check"><input type="checkbox" value="bestseller"/> Best Sellers</label>
+      <label class="filter-check"><input type="checkbox" value="new"/> New Arrivals</label>
+      <label class="filter-check"><input type="checkbox" value="sale"/> On Sale</label>
+    </div>
+  </div>
+  <button class="btn-primary full-width" id="applyFilters">Apply Filters</button>
+</aside>
+
+<!-- MOBILE Filter Dropdowns (shown only on mobile) -->
+<div class="mobile-filter-bar" id="mobileFilterBar">
+
+  <!-- Category Dropdown -->
+  <div class="mf-dropdown" id="mfCatDrop">
+    <button class="mf-btn" onclick="toggleMfDrop('mfCatDrop')">
+      <span id="mfCatLabel">Category</span>
+      <i class="fas fa-chevron-down"></i>
+    </button>
+    <div class="mf-options">
+      <div class="mf-option active" data-filter="category" data-value="all" onclick="setMfFilter('category','all','All Categories','mfCatLabel','mfCatDrop',this)">All Categories</div>
+      <div class="mf-option" data-filter="category" data-value="unstitched-salwar" onclick="setMfFilter('category','unstitched-salwar','Salwar Set','mfCatLabel','mfCatDrop',this)">Unstitched Salwar Set</div>
+      <div class="mf-option" data-filter="category" data-value="kurthi-set" onclick="setMfFilter('category','kurthi-set','Kurthi Set','mfCatLabel','mfCatDrop',this)">Kurthi Set</div>
+      <div class="mf-option" data-filter="category" data-value="organza-saree" onclick="setMfFilter('category','organza-saree','Organza','mfCatLabel','mfCatDrop',this)">Organza Saree</div>
+      <div class="mf-option" data-filter="category" data-value="tussar-saree" onclick="setMfFilter('category','tussar-saree','Tussar','mfCatLabel','mfCatDrop',this)">Tussar Saree</div>
+      <div class="mf-option" data-filter="category" data-value="soft-silk-saree" onclick="setMfFilter('category','soft-silk-saree','Soft Silk','mfCatLabel','mfCatDrop',this)">Soft Silk Saree</div>
+      <div class="mf-option" data-filter="category" data-value="cotton-saree" onclick="setMfFilter('category','cotton-saree','Cotton','mfCatLabel','mfCatDrop',this)">Cotton Saree</div>
+      <div class="mf-option" data-filter="category" data-value="lightweight-saree" onclick="setMfFilter('category','lightweight-saree','Light Weight','mfCatLabel','mfCatDrop',this)">Light Weight Saree</div>
+      <div class="mf-option" data-filter="category" data-value="coord-sets" onclick="setMfFilter('category','coord-sets','Co-ord Sets','mfCatLabel','mfCatDrop',this)">Co-ord Sets</div>
+    </div>
+  </div>
+
+  <!-- Price Dropdown -->
+  <div class="mf-dropdown" id="mfPriceDrop">
+    <button class="mf-btn" onclick="toggleMfDrop('mfPriceDrop')">
+      <span id="mfPriceLabel">Price</span>
+      <i class="fas fa-chevron-down"></i>
+    </button>
+    <div class="mf-options mf-price-box">
+      <p class="mf-price-label">Max Price: <strong id="mfPriceVal">₹10,000</strong></p>
+      <input type="range" id="mfPriceSlider" min="0" max="10000" value="10000" step="100"
+        oninput="document.getElementById('mfPriceVal').textContent='₹'+parseInt(this.value).toLocaleString('en-IN'); maxPrice=parseInt(this.value); applyFilters()"/>
+      <div class="mf-price-row"><span>₹0</span><span>₹10,000</span></div>
+    </div>
+  </div>
+
+  <!-- Sort Dropdown -->
+  <div class="mf-dropdown" id="mfSortDrop">
+    <button class="mf-btn" onclick="toggleMfDrop('mfSortDrop')">
+      <span id="mfSortLabel">Sort By</span>
+      <i class="fas fa-chevron-down"></i>
+    </button>
+    <div class="mf-options">
+      <div class="mf-option active" onclick="setMfFilter('sort','default','Sort By','mfSortLabel','mfSortDrop',this)">Default</div>
+      <div class="mf-option" onclick="setMfFilter('sort','price-low','Price ↑','mfSortLabel','mfSortDrop',this)">Price: Low to High</div>
+      <div class="mf-option" onclick="setMfFilter('sort','price-high','Price ↓','mfSortLabel','mfSortDrop',this)">Price: High to Low</div>
+      <div class="mf-option" onclick="setMfFilter('sort','newest','Newest','mfSortLabel','mfSortDrop',this)">Newest First</div>
+      <div class="mf-option" onclick="setMfFilter('sort','popular','Popular','mfSortLabel','mfSortDrop',this)">Most Popular</div>
+    </div>
+  </div>
+
+  <!-- Collection Dropdown -->
+  <div class="mf-dropdown" id="mfColDrop">
+    <button class="mf-btn" onclick="toggleMfDrop('mfColDrop')">
+      <span id="mfColLabel">Collection</span>
+      <i class="fas fa-chevron-down"></i>
+    </button>
+    <div class="mf-options">
+      <div class="mf-option" onclick="setMfFilter('collection','bestseller','Best Sellers','mfColLabel','mfColDrop',this)">⭐ Best Sellers</div>
+      <div class="mf-option" onclick="setMfFilter('collection','new','New Arrivals','mfColLabel','mfColDrop',this)">🆕 New Arrivals</div>
+      <div class="mf-option" onclick="setMfFilter('collection','sale','On Sale','mfColLabel','mfColDrop',this)">🔥 On Sale</div>
+      <div class="mf-option active" onclick="setMfFilter('collection','all','Collection','mfColLabel','mfColDrop',this)">All</div>
+    </div>
+  </div>
+
+</div>
+
+      <!-- ── PRODUCTS AREA ──────────────────── -->
+      <div class="products-area">
+
+        <!-- Top Bar -->
+        <div class="products-topbar">
+          <div class="topbar-left">
+            <button class="filter-toggle-btn" id="filterToggleBtn">
+              <i class="fas fa-sliders-h"></i> Filters
+            </button>
+            <p class="results-count"><span id="resultsCount">32</span> products found</p>
+          </div>
+          <div class="topbar-right">
+            <div class="view-toggle">
+              <button class="view-btn active" id="gridView" title="Grid View">
+                <i class="fas fa-th"></i>
+              </button>
+              <button class="view-btn" id="listView" title="List View">
+                <i class="fas fa-list"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Quick Tabs -->
+        <div class="category-tabs">
+          <button class="tab-btn active" data-cat="all">All</button>
+          <button class="tab-btn" data-cat="new-arrival">New Arrivals</button>
+          <button class="tab-btn" data-cat="unstitched-salwar">Salwar Set</button>
+          <button class="tab-btn" data-cat="kurthi-set">Kurthi Set</button>
+          <button class="tab-btn" data-cat="organza-saree">Organza</button>
+          <button class="tab-btn" data-cat="tussar-saree">Tussar</button>
+          <button class="tab-btn" data-cat="soft-silk-saree">Soft Silk</button>
+          <button class="tab-btn" data-cat="cotton-saree">Cotton</button>
+          <button class="tab-btn" data-cat="lightweight-saree">Light Weight</button>
+          <button class="tab-btn" data-cat="coord-sets">Co-ord Sets</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Products injected by JS -->
+        </div>
+
+        <!-- No Results -->
+        <div class="no-results" id="noResults" style="display:none">
+          <i class="fas fa-search"></i>
+          <h3>No products found</h3>
+          <p>Try changing your filters or search term</p>
+          <button class="btn-primary" onclick="resetFilters()">Clear Filters</button>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>My Cart <span id="cartItemCount">(0 items)</span></h3>
+    <button id="cartClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your cart is empty</p>
+      <a href="#" class="btn-primary" onclick="closeCart()">Continue Shopping</a>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total:</span><span id="cartTotal">₹0</span></div>
+    <a href="checkout.html" class="btn-primary full-width">Proceed to Checkout</a>
+    <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp-btn full-width" target="_blank">
+      <i class="fab fa-whatsapp"></i> Order via WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- Quick View Modal -->
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="quick-view-modal" id="quickViewModal">
+  <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">Resilda's</div>
+          <p>Premium ethnic wear for the modern Indian woman.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="index.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="products.html?category=unstitched-salwar">Unstitched Salwar Set</a></li>
+            <li><a href="products.html?category=kurthi-set">Kurthi Set</a></li>
+            <li><a href="products.html?category=organza-saree">Organza Saree</a></li>
+            <li><a href="products.html?category=soft-silk-saree">Soft Silk Saree</a></li>
+            <li><a href="products.html?category=coord-sets">Co-ord Sets</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="login.html">My Account</a></li>
+            <li><a href="wishlist.html">My Wishlist</a></li>
+            <li><a href="orders.html">Track Order</a></li>
+            <li><a href="returns.html">Returns</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2025 Resilda's Boutique. All rights reserved.</p>
+      <p>Designed with <i class="fas fa-heart" style="color:#D4A017"></i> in Chennai</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/firebase.js"></script>
+<script src="js/wishlist.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

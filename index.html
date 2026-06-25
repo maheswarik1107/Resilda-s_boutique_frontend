@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Resilda's Boutique — Premium Sarees, Kurthi Sets, Co-ord Sets and more. Shop the finest ethnic wear online."/>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <title>Resilda's | Premium Ethnic Boutique</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/hero-carousel.css"/>
+  <link rel="stylesheet" href="css/hero-spacing-fix.css"/>
+  <link rel="stylesheet" href="css/hero-mobile-fix.css"/>
+  <link rel="stylesheet" href="css/hero-fullbleed.css"/>
+  <link rel="stylesheet" href="css/section-fixes.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+
+    <!-- Hamburger -->
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Logo -->
+
+    <div class="logo">
+      <a href="index.html">
+        <img src="images/logo.png" alt="Resilda's Boutique" class="nav-logo-img">
+
+        <div class="logo-text-wrap">
+          <span class="logo-text">Resilda's</span>
+          <span class="logo-sub">BOUTIQUE</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Desktop Menu -->
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#new-arrivals">New Arrivals</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#bestsellers">Best Sellers</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <!-- Nav Icons -->
+    <div class="nav-icons">
+      <button class="icon-btn" id="searchToggle" aria-label="Search"><i class="fas fa-search"></i></button>
+      <a href="wishlist.html" class="icon-btn" aria-label="Wishlist"><i class="fas fa-heart"></i></a>
+      <button class="icon-btn cart-btn" id="cartToggle" aria-label="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="login.html" class="icon-btn" aria-label="Account"><i class="fas fa-user"></i></a>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar" id="searchBar">
+    <div class="search-inner">
+      <input type="text" id="searchInput" placeholder="Search sarees, kurthi sets, co-ord sets..." />
+      <button id="searchBtn"><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <!-- ADD THIS HEADER -->
+  <div class="mobile-menu-header">
+    <span class="menu-logo">Resilda's</span>
+    <button class="mobile-menu-close" id="menuClose">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <a href="#home">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#bestsellers">Best Sellers</a>
+  <a href="#testimonials">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a href="login.html">Login / Register</a>
+  <a href="wishlist.html">My Wishlist</a>
+</div>
+</nav>
+<div class="mobile-menu-overlay" id="menuOverlay"></div>
+
+<!-- ═══════════════════════════════════════════
+     HERO SECTION — full-bleed photo slider
+═══════════════════════════════════════════ -->
+<section class="hero" id="home">
+
+  <!-- Full-bleed photo slider -->
+  <div class="hero-slider" id="heroSlider">
+    <div class="hero-slide active" data-label="Soft Silk Saree"
+         data-tag="✦ New Collection 2025"
+         data-title="Elegance <span>Redefined</span>"
+         data-tagline="Handpicked <em>sarees &amp; ethnic wear</em> for every occasion">
+      <div class="hero-slide-fallback"></div>
+      <img src="images/image2.jpeg" alt="Soft Silk Saree" loading="eager" decoding="async"/>
+    </div>
+    <div class="hero-slide" data-label="Organza Saree"
+         data-tag="✦ New Collection 2025"
+         data-title="Sheer, draped <span>elegance</span>"
+         data-tagline="Lightweight organza for festive evenings">
+      <div class="hero-slide-fallback"></div>
+      <img src="images/image1.jpeg" alt="Organza Saree" loading="lazy" decoding="async"/>
+    </div>
+    <div class="hero-slide" data-label="Co-ord Set"
+         data-tag="✦ New Collection 2025"
+         data-title="Effortless <span>co-ord</span> style"
+         data-tagline="Matched sets for the modern drape">
+      <div class="hero-slide-fallback"></div>
+      <img src="images/image3.jpeg" alt="Co-ord Set" loading="lazy" decoding="async"/>
+    </div>
+    <div class="hero-slide" data-label="Rose Gold Silk"
+         data-tag="✦ New Collection 2025"
+         data-title="Rose gold, <span>redefined</span>"
+         data-tagline="Our signature soft silk, in rose gold">
+      <div class="hero-slide-fallback"></div>
+      <img src="images/image4.jpeg" alt="Rose Gold Silk Saree" loading="lazy" decoding="async"/>
+    </div>
+  </div>
+
+  <!-- Dark gradient so the overlay text stays readable -->
+  <div class="hero-overlay"></div>
+
+  <!-- Gold floating particles -->
+  <canvas id="heroParticles"></canvas>
+
+  <!-- Text + CTAs -->
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-accent-line"></div>
+      <p class="hero-tag" id="heroTag">✦ New Collection 2025</p>
+      <h1 class="hero-title" id="heroTitle">Elegance <span>Redefined</span></h1>
+      <p class="hero-tagline" id="heroTagline">Handpicked <em>sarees &amp; ethnic wear</em> for every occasion</p>
+      <div class="hero-ctas">
+        <a href="products.html" class="hero-btn-primary">
+          <i class="fas fa-shopping-bag"></i> Shop Now
+        </a>
+        <a href="https://wa.me/91XXXXXXXXXX" class="hero-btn-whatsapp" target="_blank">
+          <i class="fab fa-whatsapp"></i> Order on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-right: current slide's product name -->
+  <div class="hero-label" id="heroLabel">Soft Silk Saree</div>
+
+  <!-- Mobile-only CTAs — centered, sit just above the dots -->
+  <div class="hero-ctas hero-ctas-mobile">
+    <a href="products.html" class="hero-btn-primary">
+      <i class="fas fa-shopping-bag"></i> Shop Now
+    </a>
+    <a href="https://wa.me/91XXXXXXXXXX" class="hero-btn-whatsapp" target="_blank">
+      <i class="fab fa-whatsapp"></i> Order on WhatsApp
+    </a>
+  </div>
+
+  <!-- Bottom-center: slide dots -->
+  <div class="hero-bottom-controls">
+    <div class="hero-dots" id="heroDots">
+      <div class="hero-dot active" data-index="0"></div>
+      <div class="hero-dot" data-index="1"></div>
+      <div class="hero-dot" data-index="2"></div>
+      <div class="hero-dot" data-index="3"></div>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="hero-stats-bar">
+    <div class="stat"><span>500+</span><p>Products</p></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span>1.6K+</span><p>Happy Customers</p></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span>8</span><p>Categories</p></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span>4.8★</span><p>Avg Rating</p></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     NEW ARRIVALS
+═══════════════════════════════════════════ -->
+<section class="section" id="new-arrivals">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">✦ Just Dropped</p>
+      <h2>New Arrivals</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <!-- Countdown Timer -->
+
+    <div class="products-grid" id="newArrivalsGrid">
+
+      <!-- New Arrival Card 1 -->
+      <div class="product-card" data-slide="0">
+        <div class="product-img-wrap" onclick="window.location.href='product-detail.html?id=9'">
+          <div class="product-img-placeholder"><i class="fas fa-image"></i><span>Add Image</span></div>
+          <div class="product-badges">
+            <span class="badge-new">New</span>
+          </div>
+          <div class="product-actions">
+            <button class="action-btn wishlist-btn" title="Add to Wishlist" onclick="event.stopPropagation()"><i class="fas fa-heart"></i></button>
+</div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Organza Saree</p>
+          <h3 class="product-name" onclick="window.location.href='product-detail.html?id=9'">Blush Pink Organza</h3>
+          <div class="product-price">
+            <span class="price">₹2,799</span>
+            <span class="mrp">₹3,999</span>
+            <span class="discount">30% off</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- New Arrival Card 2 -->
+      <div class="product-card" data-slide="1">
+        <div class="product-img-wrap" onclick="window.location.href='product-detail.html?id=5'">
+          <div class="product-img-placeholder"><i class="fas fa-image"></i><span>Add Image</span></div>
+          <div class="product-badges">
+            <span class="badge-new">New</span>
+          </div>
+          <div class="product-actions">
+            <button class="action-btn wishlist-btn" title="Add to Wishlist" onclick="event.stopPropagation()"><i class="fas fa-heart"></i></button>
+</div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Kurthi Set</p>
+          <h3 class="product-name" onclick="window.location.href='product-detail.html?id=5'">Sage Green Block Print</h3>
+          <div class="product-price">
+            <span class="price">₹1,499</span>
+            <span class="mrp">₹2,100</span>
+            <span class="discount">28% off</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- New Arrival Card 3 -->
+      <div class="product-card" data-slide="2">
+        <div class="product-img-wrap" onclick="window.location.href='product-detail.html?id=29'">
+          <div class="product-img-placeholder"><i class="fas fa-image"></i><span>Add Image</span></div>
+          <div class="product-badges">
+            <span class="badge-new">New</span>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Co-ord Set</p>
+          <h3 class="product-name" onclick="window.location.href='product-detail.html?id=29'">Ivory Embroidered Set</h3>
+          <div class="product-price">
+            <span class="price">₹2,199</span>
+            <span class="mrp">₹3,000</span>
+            <span class="discount">26% off</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- New Arrival Card 4 -->
+      <div class="product-card" data-slide="3">
+        <div class="product-img-wrap" onclick="window.location.href='product-detail.html?id=17'">
+          <div class="product-img-placeholder"><i class="fas fa-image"></i><span>Add Image</span></div>
+          <div class="product-badges">
+            <span class="badge-new">New</span>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Soft Silk Saree</p>
+          <h3 class="product-name" onclick="window.location.href='product-detail.html?id=17'">Rose Gold Soft Silk</h3>
+          <div class="product-price">
+            <span class="price">₹3,499</span>
+            <span class="mrp">₹4,800</span>
+            <span class="discount">27% off</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+    <div class="center-btn">
+      <a href="products.html?category=new-arrival" class="btn-primary">View All New Arrivals</a>
+      
+    </div>
+  </div>
+</section>
+<!-- ═══════════════════════════════════════════
+     CATEGORIES
+═══════════════════════════════════════════ -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">✦ Shop By Category</p>
+      <h2>Our Collections</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="categories-grid">
+
+      <div class="category-card" onclick="window.location='products.html?category=unstitched-salwar'">
+        <div class="cat-img-wrap">
+          <div class="cat-img-placeholder"><i class="fas fa-tshirt"></i></div>
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-info">
+          <h3>Unstitched Salwar Set</h3>
+          <p>Customize your style</p>
+          <span class="cat-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="category-card" onclick="window.location='products.html?category=kurthi-set'">
+        <div class="cat-img-wrap">
+          <div class="cat-img-placeholder"><i class="fas fa-tshirt"></i></div>
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-info">
+          <h3>Kurthi Set</h3>
+          <p>Elegant everyday wear</p>
+          <span class="cat-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="category-card" onclick="window.location='products.html?category=organza-saree'">
+        <div class="cat-img-wrap">
+          <div class="cat-img-placeholder"><i class="fas fa-star"></i></div>
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-info">
+          <h3>Organza Saree</h3>
+          <p>Sheer luxury drapes</p>
+          <span class="cat-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="category-card" onclick="window.location='products.html?category=tussar-saree'">
+        <div class="cat-img-wrap">
+          <div class="cat-img-placeholder"><i class="fas fa-leaf"></i></div>
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-info">
+          <h3>Tussar Saree</h3>
+          <p>Natural texture, pure grace</p>
+          <span class="cat-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="category-card" onclick="window.location='products.html?category=soft-silk-saree'">
+        <div class="cat-img-wrap">
+          <div class="cat-img-placeholder"><i class="fas fa-crown"></i></div>
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-info">
+          <h3>Soft Silk Saree</h3>
+          <p>Timeless silk elegance</p>
+          <span class="cat-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="category-card" onclick="window.location='products.html?category=cotton-saree'">
+        <div class="cat-img-wrap">
+          <div class="cat-img-placeholder"><i class="fas fa-wind"></i></div>
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-info">
+          <h3>Cotton Saree</h3>
+          <p>Comfort meets tradition</p>
+          <span class="cat-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="category-card" onclick="window.location='products.html?category=lightweight-saree'">
+        <div class="cat-img-wrap">
+          <div class="cat-img-placeholder"><i class="fas fa-feather"></i></div>
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-info">
+          <h3>Light Weight Saree</h3>
+          <p>Breezy all-day drapes</p>
+          <span class="cat-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="category-card" onclick="window.location='products.html?category=coord-sets'">
+        <div class="cat-img-wrap">
+          <div class="cat-img-placeholder"><i class="fas fa-gem"></i></div>
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-info">
+          <h3>Co-ord Sets</h3>
+          <p>Perfectly matched sets</p>
+          <span class="cat-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  
+<!-- ═══════════════════════════════════════════
+     BEST SELLERS
+═══════════════════════════════════════════ -->
+<section class="section bg-dark" id="bestsellers">
+  <div class="container">
+    <div class="section-header light">
+      <p class="section-tag">✦ Top Picks</p>
+      <h2>Best Sellers</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="products-grid" id="bestSellersGrid">
+
+      <!-- Product Card 1 -->
+      <div class="product-card">
+        <div class="product-img-wrap" onclick="window.location.href='product-detail.html?id=1'">
+          <div class="product-img-placeholder"><i class="fas fa-image"></i><span>Add Image</span></div>
+          <div class="product-badges">
+            <span class="badge-bestseller">Best Seller</span>
+          </div>
+          <div class="product-actions">
+            <button class="action-btn wishlist-btn" title="Add to Wishlist" onclick="event.stopPropagation()"><i class="fas fa-heart"></i></button>
+            
+</div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Soft Silk Saree</p>
+          <h3 class="product-name" onclick="window.location.href='product-detail.html?id=1'">Kanjivaram Soft Silk</h3>
+          <div class="product-price">
+            <span class="price">₹2,499</span>
+            <span class="mrp">₹3,500</span>
+            <span class="discount">28% off</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product Card 2 -->
+      <div class="product-card">
+        <div class="product-img-wrap" onclick="window.location.href='product-detail.html?id=2'">
+          <div class="product-img-placeholder"><i class="fas fa-image"></i><span>Add Image</span></div>
+          <div class="product-badges">
+            <span class="badge-new">New</span>
+          </div>
+          <div class="product-actions">
+            <button class="action-btn wishlist-btn" title="Add to Wishlist" onclick="event.stopPropagation()"><i class="fas fa-heart"></i></button>
+</div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Kurthi Set</p>
+          <h3 class="product-name" onclick="window.location.href='product-detail.html?id=2'">Floral Printed Kurthi</h3>
+          <div class="product-price">
+            <span class="price">₹1,299</span>
+            <span class="mrp">₹1,800</span>
+            <span class="discount">27% off</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product Card 3 -->
+      <div class="product-card">
+        <div class="product-img-wrap" onclick="window.location.href='product-detail.html?id=3'">
+          <div class="product-img-placeholder"><i class="fas fa-image"></i><span>Add Image</span></div>
+          <div class="product-badges">
+            <span class="badge-bestseller">Best Seller</span>
+          </div>
+          <div class="product-actions">
+            <button class="action-btn wishlist-btn" title="Add to Wishlist" onclick="event.stopPropagation()"><i class="fas fa-heart"></i></button>
+</div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Organza Saree</p>
+          <h3 class="product-name" onclick="window.location.href='product-detail.html?id=3'">Embroidered Organza</h3>
+          <div class="product-price">
+            <span class="price">₹3,199</span>
+            <span class="mrp">₹4,500</span>
+            <span class="discount">29% off</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product Card 4 -->
+      <div class="product-card">
+        <div class="product-img-wrap" onclick="window.location.href='product-detail.html?id=4'">
+          <div class="product-img-placeholder"><i class="fas fa-image"></i><span>Add Image</span></div>
+          <div class="product-badges">
+            <span class="badge-sale">Sale</span>
+          </div>
+          <div class="product-actions">
+            <button class="action-btn wishlist-btn" title="Add to Wishlist" onclick="event.stopPropagation()"><i class="fas fa-heart"></i></button>
+</div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Co-ord Sets</p>
+          <h3 class="product-name" onclick="window.location.href='product-detail.html?id=4'">Pastel Co-ord Set</h3>
+          <div class="product-price">
+            <span class="price">₹1,799</span>
+            <span class="mrp">₹2,500</span>
+            <span class="discount">28% off</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+    <div class="center-btn">
+      <a href="products.html" class="btn-primary">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     WHY CHOOSE US
+═══════════════════════════════════════════ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">✦ Why Resilda's</p>
+      <h2>Our Promise</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-truck"></i></div>
+        <h3>Free Shipping</h3>
+        <p>Free delivery on all orders above ₹999 across India</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-undo"></i></div>
+        <h3>Damage Protection</h3>
+        <p>Exchange available only for damaged products received during delivery.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Secure Payment</h3>
+        <p>100% secure payments via Razorpay gateway</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-gem"></i></div>
+        <h3>Premium Quality</h3>
+        <p>Handpicked fabrics with finest craftsmanship</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════ -->
+<section class="section bg-dark" id="testimonials">
+  <div class="container">
+    <div class="section-header light">
+      <p class="section-tag">✦ Customer Love</p>
+      <h2>What They Say</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="test-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="test-text">"The Organza saree I ordered was absolutely stunning! The quality exceeded my expectations. Will definitely shop again from Resilda's!"</p>
+        <div class="test-author">
+          <div class="test-avatar">P</div>
+          <div>
+            <h4>Priya Krishnamurthy</h4>
+            <span>Chennai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card featured">
+        <div class="test-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="test-text">"Best boutique for ethnic wear! The soft silk saree I bought for my wedding was perfect. Fast delivery and beautiful packaging too!"</p>
+        <div class="test-author">
+          <div class="test-avatar">A</div>
+          <div>
+            <h4>Anitha Rajan</h4>
+            <span>Coimbatore</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="test-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+        <p class="test-text">"Loved the co-ord set collection! Very trendy and the fabric is so comfortable. Resilda's is my go-to for all ethnic shopping now."</p>
+        <div class="test-author">
+          <div class="test-avatar">M</div>
+          <div>
+            <h4>Meena Sundaram</h4>
+            <span>Madurai</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GOOGLE MAP + CONTACT
+═══════════════════════════════════════════ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">✦ Visit Us</p>
+      <h2>Find & Contact Us</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="contact-grid">
+
+      <!-- Contact Info + Form -->
+      <div class="contact-left">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Visit Our Store</h4>
+              <p>Add your store address here,<br/>Chennai, Tamil Nadu</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>Call / WhatsApp</h4>
+              <p>+91 XXXXX XXXXX</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h4>Store Hours</h4>
+              <p>Mon – Sat: 10 AM – 8 PM<br/>Sunday: 11 AM – 6 PM</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+            <div>
+              <h4>Instagram</h4>
+              <p><a href="https://instagram.com/resildas" target="_blank">@resildas</a></p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3>Send a Message</h3>
+          <input type="text" placeholder="Your Name" required/>
+          <input type="tel" placeholder="Your Phone Number" required/>
+          <input type="email" placeholder="Your Email"/>
+          <textarea placeholder="Your Message" rows="4" required></textarea>
+          <button type="submit" class="btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+
+      <!-- Google Map -->
+      <div class="contact-right">
+        <div class="map-container">
+          <!-- Replace src with your actual Google Maps embed link -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d497698.9974841377!2d79.87232725!3d13.04820445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265ea4f7d3361%3A0x6e61a70b6863d433!2sChennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1699999999999!5m2!1sen!2sin"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+        <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp-btn" target="_blank">
+          <i class="fab fa-whatsapp"></i> Order on WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="footer-logo">Resilda's</div>
+          <p>Premium ethnic wear for the modern Indian woman. Sarees, kurthi sets, co-ord sets and more — crafted with love.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#bestsellers">Best Sellers</a></li>
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="products.html?category=unstitched-salwar">Unstitched Salwar Set</a></li>
+            <li><a href="products.html?category=kurthi-set">Kurthi Set</a></li>
+            <li><a href="products.html?category=organza-saree">Organza Saree</a></li>
+            <li><a href="products.html?category=tussar-saree">Tussar Saree</a></li>
+            <li><a href="products.html?category=soft-silk-saree">Soft Silk Saree</a></li>
+            <li><a href="products.html?category=cotton-saree">Cotton Saree</a></li>
+            <li><a href="products.html?category=lightweight-saree">Light Weight Saree</a></li>
+            <li><a href="products.html?category=coord-sets">Co-ord Sets</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="login.html">My Account</a></li>
+            <li><a href="wishlist.html">My Wishlist</a></li>
+            <li><a href="orders.html">Track Order</a></li>
+            <li><a href="returns.html">Returns & Exchange</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2025 Resilda's Boutique. All rights reserved.</p>
+      <p>Designed with <i class="fas fa-heart" style="color:#D4A017"></i> in Chennai</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     CART SIDEBAR
+═══════════════════════════════════════════ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>My Cart <span id="cartItemCount">(0 items)</span></h3>
+    <button id="cartClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your cart is empty</p>
+      <a href="#categories" class="btn-primary">Start Shopping</a>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total:</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <a href="checkout.html" class="btn-primary full-width">Proceed to Checkout</a>
+    <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp-btn full-width" target="_blank">
+      <i class="fab fa-whatsapp"></i> Order via WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TOAST NOTIFICATION
+═══════════════════════════════════════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════════
+     BACK TO TOP
+═══════════════════════════════════════════ -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script type="module" src="js/firebase.js"></script>
+<script src="js/wishlist.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/hero-carousel.js"></script>
+</body>
+</html>

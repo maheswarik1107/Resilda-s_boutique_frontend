@@ -1,0 +1,150 @@
+/* ═══════════════════════════════════════════
+   hero-mobile-fix.css  — Resilda's Boutique
+   Link LAST in <head> after all other CSS
+═══════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+
+  /* ── 62vh hero (was 60vh + 2%) ───────────── */
+  .hero,
+  section.hero,
+  #home.hero {
+    height: 62vh !important;
+    min-height: 360px !important;
+    max-height: 500px !important;
+  }
+
+  /* ── Compact text ────────────────────────── */
+  .hero-wrap {
+    padding: 10px 16px 0 !important;
+    gap: 6px !important;
+  }
+  .hero-tag {
+    font-size: 9px !important;
+    letter-spacing: 1.5px !important;
+    margin-bottom: 2px !important;
+  }
+  .hero-title {
+    font-size: 24px !important;
+    margin-bottom: 2px !important;
+    line-height: 1.1 !important;
+  }
+  .hero-tagline {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* ── Carousel proportions ────────────────── */
+  .hero-carousel {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+  }
+  .hc-center {
+    width: 50% !important;
+    height: 90% !important;
+  }
+  .hc-left {
+    left: 6% !important;
+    width: 50% !important;
+    height: 70% !important;
+    filter: blur(1px) !important;
+    opacity: 0.6 !important;
+  }
+  .hc-right {
+    left: 94% !important;
+    width: 50% !important;
+    height: 70% !important;
+    filter: blur(1px) !important;
+    opacity: 0.6 !important;
+  }
+  .hc-hidden {
+    left: 140% !important;
+    width: 50% !important;
+  }
+  .hc-label {
+    font-size: 10px !important;
+    padding: 5px 10px !important;
+  }
+
+  /* ── Dots ────────────────────────────────── */
+  .hero-dots {
+    padding: 3px 0 0 !important;
+    gap: 6px !important;
+  }
+  .hero-dot { width: 6px !important; height: 6px !important; }
+  .hero-dot.active { width: 20px !important; }
+
+  /* ── CTA buttons — fix WhatsApp wrapping ─── */
+  .hero-ctas-mobile {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    padding: 4px 12px 8px !important;
+    width: 100% !important;
+  }
+  .hero-ctas-mobile .hero-btn-primary,
+  .hero-ctas-mobile .hero-btn-whatsapp {
+    flex: 1 !important;
+    padding: 10px 6px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.4px !important;
+    justify-content: center !important;
+    white-space: nowrap !important;      /* ← stops "ORDER ON WHATSAPP" wrapping */
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  /* Make WhatsApp icon smaller so text fits */
+  .hero-ctas-mobile .hero-btn-whatsapp i,
+  .hero-ctas-mobile .hero-btn-primary i {
+    font-size: 13px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* ── Stats bar — full width, no gaps ─────── */
+  .hero-stats-bar {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;  /* spreads across full width */
+    gap: 0 !important;
+    padding: 10px 16px !important;              /* side padding only */
+    box-sizing: border-box !important;
+  }
+  .hero-stats-bar .stat {
+    flex: 1 !important;
+    text-align: center !important;
+  }
+  .hero-stats-bar .stat span {
+    font-size: 14px !important;
+    display: block !important;
+  }
+  .hero-stats-bar .stat p {
+    font-size: 7px !important;
+    letter-spacing: 0.6px !important;
+    white-space: nowrap !important;
+  }
+  .hero-stats-bar .stat-divider {
+    width: 1px !important;
+    height: 24px !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero,
+  section.hero,
+  #home.hero {
+    height: 60vh !important;
+    min-height: 340px !important;
+  }
+  .hero-title { font-size: 21px !important; }
+  .hc-center { width: 56% !important; }
+  .hc-left  { left: 4% !important; width: 56% !important; }
+  .hc-right { left: 96% !important; width: 56% !important; }
+
+  .hero-stats-bar {
+    padding: 9px 10px !important;
+  }
+  .hero-stats-bar .stat span { font-size: 13px !important; }
+  .hero-stats-bar .stat p   { font-size: 6px !important; }
+}

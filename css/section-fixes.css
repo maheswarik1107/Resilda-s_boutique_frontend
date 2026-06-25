@@ -1,0 +1,35 @@
+/* ═══════════════════════════════════════════
+   section-fixes.css — Resilda's Boutique
+   Non-hero, non-product-card section tweaks.
+═══════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+
+  /* ── "Our Promise" — tighter on mobile ── */
+  #features.section {
+    padding: 36px 0 !important;
+  }
+  #features .section-header {
+    margin-bottom: 26px !important;
+  }
+  #features .features-grid {
+    gap: 10px !important;
+  }
+  #features .feature-card {
+    padding: 16px 12px !important;
+  }
+  #features .feature-icon {
+    width: 40px !important;
+    height: 40px !important;
+    margin: 0 auto 10px !important;
+    font-size: 15px !important;
+  }
+  #features .feature-card h3 {
+    font-size: 13px !important;
+    margin-bottom: 4px !important;
+  }
+  #features .feature-card p {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+}

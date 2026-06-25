@@ -1,0 +1,269 @@
+/* ═══════════════════════════════════════════
+   hero-fullbleed.css — Resilda's Boutique
+   Full-bleed photo slider with overlay text,
+   replacing the 3-card "peek" carousel.
+   Load this LAST, after hero-mobile-fix.css.
+═══════════════════════════════════════════ */
+
+/* ── Slider (the cross-fading photos) ───── */
+.hero-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.hero-slide.active { opacity: 1; }
+
+.hero-slide-fallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a1000 0%, #0A0A0A 50%, #1a1000 100%);
+}
+
+.hero-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ── Dark gradient so text stays readable, plus a soft
+      vignette so the corners feel less flat ───── */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.35) 100%),
+    linear-gradient(
+      100deg,
+      rgba(10,10,10,0.92) 0%,
+      rgba(10,10,10,0.75) 32%,
+      rgba(10,10,10,0.42) 58%,
+      rgba(10,10,10,0.12) 85%
+    );
+}
+
+/* Particles sit above the overlay, below the text */
+#heroParticles { z-index: 2 !important; }
+
+/* ── Entrance animation — staggered fade-up on load ── */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-accent-line,
+.hero-text .hero-tag,
+.hero-text .hero-title,
+.hero-text .hero-tagline,
+.hero-text .hero-ctas {
+  opacity: 0;
+  animation: heroFadeUp 0.8s ease forwards;
+}
+.hero-accent-line       { animation-delay: 0s; }
+.hero-text .hero-tag     { animation-delay: 0.12s; }
+.hero-text .hero-title   { animation-delay: 0.26s; }
+.hero-text .hero-tagline { animation-delay: 0.40s; }
+.hero-text .hero-ctas    { animation-delay: 0.54s; }
+
+/* ── Small gold accent line above the tag ───────── */
+.hero-accent-line {
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 18px;
+}
+
+/* ── Text block (left-aligned, vertically centered) ── */
+.hero-content {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  bottom: 110px;        /* keep clear of label / dots / stats bar */
+  z-index: 3;
+  display: flex;
+  align-items: center;
+}
+
+.hero-text {
+  max-width: 620px;
+  padding-left: 7%;
+  text-align: left !important;
+  transition: opacity 0.35s ease;
+}
+.hero-text.is-fading {
+  opacity: 0;
+}
+
+.hero-tag {
+  font-size: 14px !important;
+  letter-spacing: 3px !important;
+  margin-bottom: 14px !important;
+  text-align: left !important;
+}
+
+.hero-title {
+  font-size: 64px !important;
+  line-height: 1.08 !important;
+  margin: 0 0 18px !important;
+  text-align: left !important;
+}
+
+.hero-tagline {
+  font-size: 17px !important;
+  line-height: 1.65 !important;
+  max-width: 480px !important;
+  margin: 0 0 30px !important;
+  text-align: left !important;
+}
+
+.hero-ctas {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 16px !important;
+  margin: 0 !important;
+}
+
+/* Mobile-only duplicate CTA row — hidden until the mobile breakpoint */
+.hero-ctas-mobile { display: none; }
+
+/* ── Bottom-right: current slide's product name ── */
+.hero-label {
+  position: absolute;
+  right: 28px;
+  bottom: 92px;
+  z-index: 3;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--white);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 0.4px;
+  padding: 10px 22px;
+  border-radius: 50px;
+  border: 1px solid rgba(212,160,23,0.35);
+  transition: opacity 0.4s ease;
+}
+
+/* ── Bottom-center: dots + scroll cue ───── */
+.hero-bottom-controls {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 92px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-dots { padding: 0 !important; }
+
+/* ── Stats bar — pinned to the very bottom ── */
+.hero-stats-bar {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 4 !important;
+}
+
+/* ══════════════════════════════════════════
+   TABLET  769–1024px
+══════════════════════════════════════════ */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .hero-text { padding-left: 6% !important; max-width: 520px !important; }
+  .hero-title { font-size: 48px !important; }
+  .hero-tagline { font-size: 15px !important; max-width: 420px !important; }
+}
+
+/* ══════════════════════════════════════════
+   MOBILE  ≤ 768px
+══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hero-content {
+    bottom: 160px !important;
+    align-items: flex-start !important;
+  }
+  .hero-text {
+    padding-left: 6% !important;
+    max-width: 88% !important;
+    margin-top: 80px !important;
+  }
+  .hero-tag {
+    font-size: 10px !important;
+    letter-spacing: 2px !important;
+    margin-bottom: 8px !important;
+  }
+  .hero-title {
+    font-size: 30px !important;
+    line-height: 1.15 !important;
+    margin-bottom: 10px !important;
+  }
+  .hero-tagline {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    margin-bottom: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Hide the desktop CTAs that live inside the text block */
+  .hero-text .hero-ctas {
+    display: none !important;
+  }
+
+  /* Show the centered mobile CTAs, sitting just above the dots */
+  .hero-ctas-mobile {
+    display: flex !important;
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 108px !important;
+    transform: translateX(-50%) !important;
+    z-index: 3 !important;
+    width: auto !important;
+    gap: 10px !important;
+  }
+  .hero-ctas-mobile .hero-btn-primary,
+  .hero-ctas-mobile .hero-btn-whatsapp {
+    flex: 0 0 auto !important;
+    padding: 10px 16px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.4px !important;
+    white-space: nowrap !important;
+  }
+  .hero-ctas-mobile .hero-btn-primary i,
+  .hero-ctas-mobile .hero-btn-whatsapp i {
+    font-size: 12px !important;
+  }
+
+  .hero-label {
+    right: 16px !important;
+    bottom: 78px !important;
+    font-size: 11px !important;
+    padding: 6px 14px !important;
+  }
+  .hero-bottom-controls {
+    bottom: 78px !important;
+    gap: 10px !important;
+  }
+  .hero-dot { width: 6px !important; height: 6px !important; }
+  .hero-dot.active { width: 20px !important; }
+}
+
+@media (max-width: 420px) {
+  .hero-title { font-size: 26px !important; }
+  .hero-text { max-width: 92% !important; }
+  .hero-label { font-size: 10px !important; padding: 5px 12px !important; }
+}

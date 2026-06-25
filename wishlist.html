@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <title>My Wishlist | Resilda's Boutique</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/wishlist.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <div class="logo">
+      <a href="index.html"><span class="logo-text">Resilda's</span><span class="logo-sub">BOUTIQUE</span></a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="index.html#bestsellers">Best Sellers</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button class="icon-btn" id="searchToggle"><i class="fas fa-search"></i></button>
+      <a href="wishlist.html" class="icon-btn active-icon"><i class="fas fa-heart"></i></a>
+      <button class="icon-btn cart-btn" id="cartToggle">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="login.html" class="icon-btn"><i class="fas fa-user"></i></a>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar">
+    <div class="search-inner">
+      <input type="text" id="searchInput" placeholder="Search products..."/>
+      <button id="searchBtn"><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="products.html">Shop All</a>
+    <a href="login.html">Login</a>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>My Wishlist</span>
+    </nav>
+    <h1>My Wishlist</h1>
+    <p>Your saved favourite pieces</p>
+  </div>
+</div>
+
+<!-- Wishlist Section -->
+<section class="wishlist-section">
+  <div class="container">
+
+    <!-- Not logged in state -->
+    <div class="wishlist-login-prompt" id="wishlistLoginPrompt" style="display:none">
+      <div class="empty-wishlist">
+        <i class="fas fa-lock"></i>
+        <h3>Login to view your Wishlist</h3>
+        <p>Save your favourite items and access them anytime</p>
+        <a href="login.html" class="btn-primary">Login / Register</a>
+      </div>
+    </div>
+
+    <!-- Loading state -->
+    <div class="wishlist-loading" id="wishlistLoading">
+      <div class="loading-spinner"></div>
+      <p>Loading your wishlist...</p>
+    </div>
+
+    <!-- Empty wishlist -->
+    <div class="empty-wishlist" id="wishlistEmpty" style="display:none">
+      <i class="far fa-heart"></i>
+      <h3>Your wishlist is empty</h3>
+      <p>Browse our collections and save items you love</p>
+      <a href="products.html" class="btn-primary">Browse Products</a>
+    </div>
+
+    <!-- Wishlist Grid -->
+    <div class="wishlist-header" id="wishlistHeader" style="display:none">
+      <p><span id="wishlistCount">0</span> items in your wishlist</p>
+      <button class="clear-wishlist-btn" id="clearWishlistBtn">
+        <i class="fas fa-trash"></i> Clear All
+      </button>
+    </div>
+
+    <div class="products-grid wishlist-grid" id="wishlistGrid" style="display:none">
+      <!-- injected by JS -->
+    </div>
+
+  </div>
+</section>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>My Cart <span id="cartItemCount">(0 items)</span></h3>
+    <button id="cartClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total:</span><span id="cartTotal">₹0</span></div>
+    <a href="checkout.html" class="btn-primary full-width">Proceed to Checkout</a>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+
+
+<script type="module" src="js/firebase.js"></script>
+<script src="js/wishlist.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
